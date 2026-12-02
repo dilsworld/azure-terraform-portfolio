@@ -61,7 +61,7 @@ and answer yes to copy it up.
 ## 4. Use it
 
 - **Change something in `web/` on a branch, open a PR**: the pipeline runs fmt, validate
-  and plan, and posts the plan as a PR comment.
+  and plan; the plan is in the job log (not posted to the PR, as the repo is public).
 - **Merge to main**: apply runs after you approve it.
 - **Actions tab > terraform-web > Run workflow**: apply or destroy the web layer on demand.
 

@@ -14,7 +14,7 @@ subnet and carries the public IP, and the NSG controls what reaches it.
 
 ## Deployment
 Deployed by GitHub Actions (`.github/workflows/terraform-01-vm-single.yml`):
-a pull request runs `fmt`, `validate` and `plan` and posts the plan as a comment;
+a pull request runs `fmt`, `validate` and `plan` (the plan is in the job log);
 merging to `main` applies after approval; a manual run from the Actions tab can
 destroy it. State is stored remotely in Azure Storage, and the pipeline logs in to
 Azure with OIDC, so no credentials are stored in GitHub. SSH is closed unless
