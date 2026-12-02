@@ -40,8 +40,11 @@ defaults:
     working-directory: 09-web-persistent-data/web
 
 jobs:
+  # Plan and apply only run while the persistent layer is deployed: set the
+  # repository variable LAB09_DATA_DEPLOYED to true after applying persistent/,
+  # and back to false after tearing it down. Otherwise the jobs are skipped.
   plan:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && vars.LAB09_DATA_DEPLOYED == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -63,7 +66,7 @@ jobs:
           terraform plan -input=false -no-color -out=tfplan
 
   apply:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'apply')
+    if: vars.LAB09_DATA_DEPLOYED == 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'apply'))
     runs-on: ubuntu-24.04
     environment: production   # add yourself as a required reviewer for an approval gate
     steps:

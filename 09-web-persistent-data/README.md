@@ -55,7 +55,9 @@ and answer yes to copy it up.
    ```
 2. **Settings > Secrets and variables > Actions > Secrets**: add `AZURE_CLIENT_ID`,
    `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` from the bootstrap outputs.
-3. **Variables** tab: add `SSH_PUBLIC_KEY` = contents of `~/.ssh/id_ed25519.pub`.
+3. **Variables** tab: add `SSH_PUBLIC_KEY` = contents of `~/.ssh/id_ed25519.pub`, and
+   `LAB09_DATA_DEPLOYED` = `true` while the persistent layer exists (set it to `false`
+   after tearing that layer down, so the web pipeline skips instead of failing).
 4. **Settings > Environments**: create `production` and add yourself as a required reviewer.
 
 ## 4. Use it
