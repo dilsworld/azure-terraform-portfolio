@@ -17,3 +17,7 @@ database reachable only over a Private Endpoint.
 - Tiers are split by subnet so NSGs can enforce web -> data only
 - Files split by concern (network, compute, database, security, monitoring) as a
   step towards modules (see project 05)
+
+## Usage
+Every variable has a default, so `terraform init`, `plan` and `apply` work as-is.
+Copy `terraform.tfvars.example` to `terraform.tfvars` only to override them.

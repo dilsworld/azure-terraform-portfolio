@@ -17,3 +17,7 @@ Admin access is through Azure Bastion only.
 
 ## Next step
 Add Azure Firewall to the hub with route tables forcing spoke traffic through it.
+
+## Usage
+Copy `terraform.tfvars.example` to `terraform.tfvars`, set `subscription_id`, then
+init, plan, apply. Connect to the spoke VMs through Bastion in the portal.

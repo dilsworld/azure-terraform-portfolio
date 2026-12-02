@@ -15,4 +15,4 @@ public IP, NIC and NSG.
 - **Standard SKU public IPs:** closed by default until an NSG allows traffic
 
 ## Usage
-Create `terraform.tfvars` with `my_ip = "<your-ip>/32"`, then init, plan, apply.
+Copy `terraform.tfvars.example` to `terraform.tfvars`, set `my_ip` to your public IP as a /32, then init, plan, apply.

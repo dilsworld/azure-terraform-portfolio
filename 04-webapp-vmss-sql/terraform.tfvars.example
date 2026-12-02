@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars for local runs (terraform.tfvars is not committed)
+# Subscription comes from ARM_SUBSCRIPTION_ID (set by "az login" or export it)
+# Every variable has a default, so this file is optional.
+
+# project_name        = "webapp-dev"
+# location            = "ukwest"
+# vm_size             = "Standard_B2s_v2"
+# admin_username      = "azureadmin"
+# ssh_public_key_path = "~/.ssh/id_rsa.pub"
+# sql_admin_username  = "sqladmin"
+# vmss_instance_count = 2

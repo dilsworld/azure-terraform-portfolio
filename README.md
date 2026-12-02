@@ -24,17 +24,29 @@ monitoring with Azure Arc. Built in my own Azure subscription (UK South).
 - **No secrets in code:** SSH keys only; generated passwords stored in Key Vault;
   state and `tfvars` files excluded from Git
 - **Least exposure:** SSH limited to a single /32 or to the Bastion subnet only
-- **Pinned providers** and committed lock files for repeatable builds
+- **Pinned providers** and committed lock files for repeatable builds. Labs 02 and
+  03 were rebuilt on the azurerm v5 provider; the others are pinned to v4
+- **CI/CD:** project 01 runs through GitHub Actions (plan on pull request, apply
+  after approval, OIDC login); the rest are run locally from the CLI
 - **Destroy after use:** every lab is torn down when finished to control cost
 
 ## Running any project
 
+Every project has a `terraform.tfvars.example` showing the variables it needs.
+
 ```bash
 az login
 cd <project>
-cp terraform.tfvars.example terraform.tfvars   # where provided; add subscription_id etc.
+cp terraform.tfvars.example terraform.tfvars   # then fill in your values
 terraform init
 terraform plan
 terraform apply
 terraform destroy
 ```
+
+Projects 01 to 05 take the subscription from `az login` (or `ARM_SUBSCRIPTION_ID`);
+06 to 08 also need `subscription_id` set in `terraform.tfvars`. Project 05 is run
+from `deployments/project1/prod` or `test`, with
+`terraform init -backend-config=prod.hcl` (or `test.hcl`). Project 01's
+`backend.hcl` is used by its pipeline; for a local run, use
+`terraform init -backend-config=backend.hcl` with access to that storage account.

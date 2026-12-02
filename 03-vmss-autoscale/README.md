@@ -13,3 +13,7 @@ A Linux Virtual Machine Scale Set that adds and removes instances based on CPU.
 Scale-out and scale-in rules must be paired with sensible thresholds and cooldowns,
 otherwise the set "flaps" between sizes. Limits are kept small (1-2 instances)
 to control lab cost.
+
+## Usage
+Copy `terraform.tfvars.example` to `terraform.tfvars`, set `my_ip` to your public IP
+as a /32, then init, plan, apply.

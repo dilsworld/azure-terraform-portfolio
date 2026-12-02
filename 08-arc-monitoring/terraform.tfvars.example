@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars for local runs (terraform.tfvars is not committed)
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# Leave empty on the first apply. After onboarding a server to Azure Arc
+# (azcmagent connect) into rg-<prefix>-arc, add its name and apply again.
+arc_linux_machines = []
+# arc_linux_machines = ["onprem-server-01"]
+
+# Optional overrides
+# location = "uksouth"
+# prefix   = "lab"

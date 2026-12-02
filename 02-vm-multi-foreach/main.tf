@@ -1,5 +1,5 @@
 # =============================================================================
-# first_vm/main.tf
+# 02-vm-multi-foreach/main.tf
 # Ubuntu VMs in UK South, generated from per-environment counts in
 # local.environments. Each VM gets its own public IP, NIC and NSG
 # (SSH from var.my_ip only, key-based login).
@@ -9,7 +9,7 @@
 # =============================================================================
 
 terraform {
-  required_version = ">= 1.5"
+  required_version = ">= 1.6"
 
   required_providers {
     azurerm = {

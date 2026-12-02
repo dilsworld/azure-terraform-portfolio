@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars for local runs (terraform.tfvars is not committed)
+# Subscription comes from ARM_SUBSCRIPTION_ID (set by "az login" or export it)
+my_ip = "203.0.113.10/32"
+
+# Optional overrides
+# prefix              = "lab"
+# location            = "uksouth"
+# admin_username      = "azureuser"
+# ssh_public_key_path = "~/.ssh/azure_lab.pub"
