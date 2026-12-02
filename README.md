@@ -26,8 +26,8 @@ monitoring with Azure Arc. Built in my own Azure subscription (UK South).
 - **Least exposure:** SSH limited to a single /32 or to the Bastion subnet only
 - **Pinned providers** and committed lock files for repeatable builds. Labs 02 and
   03 were rebuilt on the azurerm v5 provider; the others are pinned to v4
-- **CI/CD:** project 01 runs through GitHub Actions (plan on pull request, apply
-  after approval, OIDC login); the rest are run locally from the CLI
+- **CI/CD:** projects 00, 01 and 09 run through GitHub Actions (plan on pull
+  request, apply after approval, OIDC login); the rest are run locally from the CLI
 - **Destroy after use:** every lab is torn down when finished to control cost
 
 ## Running any project
@@ -44,8 +44,12 @@ terraform apply
 terraform destroy
 ```
 
-Projects 01 to 05 take the subscription from `az login` (or `ARM_SUBSCRIPTION_ID`);
-06 to 08 also need `subscription_id` set in `terraform.tfvars`. Project 05 is run
+Projects 00, 09, 10 and 11 have their own step-by-step instructions in their
+READMEs (remote state, bootstrap order, failover and restore exercises).
+
+Projects 01 to 05, 10 and 11 take the subscription from `az login` (or
+`ARM_SUBSCRIPTION_ID`); 06 to 08 also need `subscription_id` set in
+`terraform.tfvars`. Project 05 is run
 from `deployments/project1/prod` or `test`, with
 `terraform init -backend-config=prod.hcl` (or `test.hcl`). Project 01's
 `backend.hcl` is used by its pipeline; for a local run, use
