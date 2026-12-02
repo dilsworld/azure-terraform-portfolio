@@ -17,6 +17,7 @@ monitoring with Azure Arc. Built in my own Azure subscription (UK South).
 | 08 | [Azure Arc monitoring](08-arc-monitoring) | Arc-enabled on-prem server, Azure Monitor Agent, Data Collection Rule to Log Analytics |
 | 09 | [Persistent web + CI/CD](09-web-persistent-data) | Stateful/stateless layer split, remote state, GitHub Actions with OIDC (no stored secrets) |
 | 10 | [VM disaster recovery](10-vm-dr-site-recovery) | Azure Site Recovery UK South to UK West, replication policy (RPO), network mapping, test failover into an isolated VNet |
+| 11 | [VM backup and restore](11-vm-backup) | Azure Backup vault and policy, file-level recovery, full VM restore, soft delete against ransomware |
 
 ## Practices used throughout
 
