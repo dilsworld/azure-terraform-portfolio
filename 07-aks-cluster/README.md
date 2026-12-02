@@ -18,3 +18,5 @@ A production-shaped Azure Kubernetes Service cluster.
 
 ## Usage
 Copy `terraform.tfvars.example` to `terraform.tfvars` and set `subscription_id`.
+State is kept locally by design for this short-lived lab; the commented-out
+`backend "azurerm"` block in `versions.tf` shows how to switch to remote state.

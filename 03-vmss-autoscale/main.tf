@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.6"
+
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -24,13 +26,13 @@ variable "ssh_public_key_path" {
 
 # RESOURCE GROUP
 resource "azurerm_resource_group" "scaleset" {
-  name     = "udemytestscaleset"
+  name     = "rg-lab-vmss"
   location = "UK South"
 }
 
 # VNET
 resource "azurerm_virtual_network" "scale_vnet" {
-  name                = "udemytestscalesetvnet"
+  name                = "vnet-lab-vmss"
   address_space       = ["10.0.0.0/16"]
   resource_group_name = azurerm_resource_group.scaleset.name
   location            = azurerm_resource_group.scaleset.location
@@ -38,7 +40,7 @@ resource "azurerm_virtual_network" "scale_vnet" {
 
 # SUBNET
 resource "azurerm_subnet" "scale_subnet" {
-  name                 = "udemytestscalesetsubnet"
+  name                 = "snet-lab-vmss"
   resource_group_name  = azurerm_resource_group.scaleset.name
   virtual_network_name = azurerm_virtual_network.scale_vnet.name
   address_prefixes     = ["10.0.2.0/24"]
@@ -46,7 +48,7 @@ resource "azurerm_subnet" "scale_subnet" {
 
 # NSG - SSH from your IP only
 resource "azurerm_network_security_group" "ssh" {
-  name                = "udemytestscalesetnsg"
+  name                = "nsg-lab-vmss"
   resource_group_name = azurerm_resource_group.scaleset.name
   location            = azurerm_resource_group.scaleset.location
 
@@ -65,7 +67,7 @@ resource "azurerm_network_security_group" "ssh" {
 
 # SCALE SET
 resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
-  name                = "azureudemyscaleset"
+  name                = "vmss-lab-web"
   resource_group_name = azurerm_resource_group.scaleset.name
   location            = azurerm_resource_group.scaleset.location
   sku                 = "Standard_D2nls_v6" # 2 vCPU, low memory - cheap lab size
@@ -73,14 +75,14 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
   zones               = ["1", "2", "3"] # if a zone error appears, use ["1"] or remove this line
   upgrade_mode        = "Automatic"
 
-  computer_name_prefix = "udemy-scaleset"
-  admin_username       = "udemyadministrator"
+  computer_name_prefix = "vmss-web"
+  admin_username       = "azureuser"
 
   # SSH key only - password login disabled
   disable_password_authentication = true
 
   admin_ssh_key {
-    username   = "udemyadministrator"
+    username   = "azureuser"
     public_key = file(pathexpand(var.ssh_public_key_path))
   }
 
@@ -116,7 +118,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "vmss" {
 
 # AUTOSCALE SETTINGS
 resource "azurerm_monitor_autoscale_setting" "scale_setting" {
-  name                = "scalesettingudemy"
+  name                = "autoscale-lab-vmss"
   resource_group_name = azurerm_resource_group.scaleset.name
   location            = azurerm_resource_group.scaleset.location
   target_resource_id  = azurerm_linux_virtual_machine_scale_set.vmss.id

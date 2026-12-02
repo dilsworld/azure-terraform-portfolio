@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars for local runs (terraform.tfvars is not committed)
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# Optional overrides
+# location            = "uksouth"
+# prefix              = "lab"
+# vm_size             = "Standard_E2s_v7"
+# ssh_public_key_path = "~/.ssh/id_ed25519.pub"
